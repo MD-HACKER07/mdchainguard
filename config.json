@@ -1,0 +1,59 @@
+{
+  "blockchain": {
+    "difficulty": 3,
+    "mining_reward": 10,
+    "max_transactions_per_block": 100
+  },
+  "security": {
+    "alert_thresholds": {
+      "large_transaction": 1000000,
+      "rapid_transaction_count": 10,
+      "rapid_transaction_window": 60
+    },
+    "vulnerability_severity": {
+      "reentrancy": "CRITICAL",
+      "integer_overflow": "HIGH",
+      "unchecked_call": "HIGH",
+      "access_control": "CRITICAL",
+      "timestamp_dependence": "MEDIUM",
+      "delegatecall": "HIGH",
+      "tx_origin": "MEDIUM",
+      "uninitialized_storage": "HIGH",
+      "denial_of_service": "MEDIUM",
+      "front_running": "MEDIUM"
+    }
+  },
+  "monitoring": {
+    "file_integrity_check_interval": 300,
+    "auto_verify_on_access": false,
+    "scan_subdirectories": true,
+    "excluded_extensions": [".log", ".tmp", ".cache"]
+  },
+  "database": {
+    "path": "blockchain_security.db",
+    "max_alerts_stored": 10000,
+    "auto_cleanup_days": 30
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "blockchain_security.log",
+    "max_size_mb": 10,
+    "backup_count": 5
+  },
+  "cryptography": {
+    "default_hash_algorithm": "sha256",
+    "supported_algorithms": ["sha256", "sha512", "sha3_256", "blake2b"],
+    "address_prefix": "0x"
+  },
+  "analysis": {
+    "smart_contract_extensions": [".sol", ".vy"],
+    "max_file_size_mb": 5,
+    "enable_pattern_matching": true,
+    "enable_ast_analysis": false
+  },
+  "export": {
+    "default_format": "json",
+    "include_full_chain": true,
+    "compress_output": false
+  }
+}

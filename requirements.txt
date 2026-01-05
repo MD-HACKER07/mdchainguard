@@ -1,0 +1,21 @@
+# Blockchain Security Tool Requirements
+# For educational purposes
+
+# Core dependencies
+requests>=2.31.0
+
+# Optional: For enhanced Web3 functionality (if needed)
+# web3>=6.0.0
+# eth-account>=0.9.0
+# eth-utils>=2.2.0
+
+# Optional: For cryptographic enhancements
+# pycryptodome>=3.19.0
+# cryptography>=41.0.0
+
+# Optional: For advanced analysis
+# py-solc-x>=2.0.0  # Solidity compiler
+# slither-analyzer>=0.10.0  # Advanced contract analysis
+
+# Note: Basic version uses only Python standard library + requests
+# Install optional packages for enhanced features

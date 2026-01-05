@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="MD ABU SHALEM ALAM">
+    <meta name="copyright" content="© 2026 MD ABU SHALEM ALAM - abushalem.site - All Rights Reserved">
+    <title>🛡️ MDChainGuard - Advanced Blockchain Security Suite | MD ABU SHALEM ALAM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Anti-Copy Protection -->
+    <style>
+        body { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
+        .copyright-watermark { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); font-size: 11px; color: rgba(0,240,255,0.4); z-index: 9999; pointer-events: none; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 10px rgba(0,240,255,0.3); }
+    </style>
+    <script>
+        // Disable right-click
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        // Disable keyboard shortcuts
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 's' || e.key === 'a' || e.key === 'p')) || e.key === 'F12') {
+                e.preventDefault(); return false;
+            }
+        });
+        // Disable drag
+        document.addEventListener('dragstart', e => e.preventDefault());
+    </script>
+</head>
+<body>
+    <!-- Cyber Background Effects -->
+    <div class="cyber-bg">
+        <div class="matrix-rain" id="matrix"></div>
+        <div class="grid-overlay"></div>
+        <div class="scan-line"></div>
+        <canvas id="particles"></canvas>
+        <div class="glow-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header glass-effect">
+        <div class="container">
+            <div class="logo cyber-glow">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-virus"></i>
+                    <div class="logo-ring"></div>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">MDChainGuard</span>
+                    <span class="logo-sub">BY MD ABU SHALEM ALAM</span>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active" data-section="dashboard"><i class="fas fa-radar"></i><span>Command Center</span></a>
+                <a href="#" class="nav-link" data-section="blockchain"><i class="fas fa-cubes"></i><span>Blockchain</span></a>
+                <a href="#" class="nav-link" data-section="contracts"><i class="fas fa-bug"></i><span>Vulnerability Scanner</span></a>
+                <a href="#" class="nav-link" data-section="network"><i class="fas fa-network-wired"></i><span>Network Monitor</span></a>
+                <a href="#" class="nav-link" data-section="forensics"><i class="fas fa-search-dollar"></i><span>Forensics</span></a>
+                <a href="#" class="nav-link" data-section="crypto"><i class="fas fa-fingerprint"></i><span>Crypto Lab</span></a>
+                <a href="#" class="nav-link" data-section="threats"><i class="fas fa-skull-crossbones"></i><span>Threat Intel</span></a>
+            </nav>
+            <div class="header-actions">
+                <div class="threat-level">
+                    <span class="threat-label">THREAT LEVEL</span>
+                    <div class="threat-indicator" id="threat-indicator">
+                        <span class="threat-value">LOW</span>
+                        <div class="threat-bar"><div class="threat-fill"></div></div>
+                    </div>
+                </div>
+                <div class="status-badge online">
+                    <i class="fas fa-satellite-dish"></i>
+                    <span>ONLINE</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h1 class="cyber-title glitch" data-text="COMMAND CENTER">
+                        <i class="fas fa-radar"></i> COMMAND CENTER
+                    </h1>
+                    <div class="live-indicator">
+                        <span class="pulse-dot"></span>
+                        <span>LIVE MONITORING</span>
+                    </div>
+                </div>
+
+                <!-- Hero Stats -->
+                <div class="hero-stats">
+                    <div class="hero-stat glass-card neon-border">
+                        <div class="stat-icon-large"><i class="fas fa-cubes"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number counter" id="stat-blocks">0</div>
+                            <div class="stat-label">BLOCKS SECURED</div>
+                        </div>
+                        <div class="stat-graph" id="blocks-graph"></div>
+                    </div>
+                    <div class="hero-stat glass-card neon-border warning">
+                        <div class="stat-icon-large"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number counter" id="stat-alerts">0</div>
+                            <div class="stat-label">THREATS DETECTED</div>
+                        </div>
+                        <div class="stat-graph" id="alerts-graph"></div>
+                    </div>
+                    <div class="hero-stat glass-card neon-border success">
+                        <div class="stat-icon-large"><i class="fas fa-shield-check"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number counter" id="stat-protected">0</div>
+                            <div class="stat-label">ASSETS PROTECTED</div>
+                        </div>
+                        <div class="stat-graph" id="protected-graph"></div>
+                    </div>
+                    <div class="hero-stat glass-card neon-border info">
+                        <div class="stat-icon-large"><i class="fas fa-exchange-alt"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number counter" id="stat-transactions">0</div>
+                            <div class="stat-label">TX ANALYZED</div>
+                        </div>
+                        <div class="stat-graph" id="tx-graph"></div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Real-time Monitor -->
+                    <div class="dashboard-card glass-card large">
+                        <div class="card-header">
+                            <h3><i class="fas fa-heartbeat"></i> Real-Time Security Monitor</h3>
+                            <div class="card-actions">
+                                <button class="btn-icon" onclick="refreshMonitor()"><i class="fas fa-sync-alt"></i></button>
+                            </div>
+                        </div>
+                        <div class="monitor-display" id="security-monitor">
+                            <canvas id="securityChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Threat Map -->
+                    <div class="dashboard-card glass-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-globe"></i> Global Threat Map</h3>
+                        </div>
+                        <div class="threat-map" id="threat-map">
+                            <div class="map-container">
+                                <div class="threat-point" style="top: 30%; left: 20%;" data-threat="high"></div>
+                                <div class="threat-point" style="top: 45%; left: 50%;" data-threat="medium"></div>
+                                <div class="threat-point" style="top: 60%; left: 80%;" data-threat="low"></div>
+                                <div class="threat-point pulse" style="top: 35%; left: 70%;" data-threat="critical"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Feed -->
+                    <div class="dashboard-card glass-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-stream"></i> Live Activity Feed</h3>
+                        </div>
+                        <div class="activity-feed" id="activity-feed">
+                            <div class="activity-item success">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="activity-content">
+                                    <span class="activity-text">System initialized</span>
+                                    <span class="activity-time">Just now</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="dashboard-card glass-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="quickScan()">
+                                <i class="fas fa-search"></i>
+                                <span>Quick Scan</span>
+                            </button>
+                            <button class="action-btn" onclick="mineBlock()">
+                                <i class="fas fa-hammer"></i>
+                                <span>Mine Block</span>
+                            </button>
+                            <button class="action-btn" onclick="generateReport()">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Report</span>
+                            </button>
+                            <button class="action-btn warning" onclick="emergencyLock()">
+                                <i class="fas fa-lock"></i>
+                                <span>Emergency Lock</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blockchain Section -->
+            <section id="blockchain" class="section">
+                <div class="section-header">
+                    <h1 class="cyber-title"><i class="fas fa-cubes"></i> BLOCKCHAIN EXPLORER</h1>
+                </div>
+                
+                <div class="blockchain-controls glass-card">
+                    <div class="control-group">
+                        <label>Mining Difficulty</label>
+                        <input type="range" id="difficulty-slider" min="1" max="6" value="3" oninput="updateDifficulty(this.value)">
+                        <span id="difficulty-value">3</span>
+                    </div>
+                    <div class="control-buttons">
+                        <button class="btn btn-primary glow-btn" onclick="mineBlock()">
+                            <i class="fas fa-hammer"></i> Mine Block
+                        </button>
+                        <button class="btn btn-secondary" onclick="validateChain()">
+                            <i class="fas fa-check-double"></i> Validate Chain
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportBlockchain()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="blockchain-3d" id="blockchain-3d">
+                    <div class="chain-container" id="chain-container"></div>
+                </div>
+
+                <div class="block-inspector glass-card" id="block-inspector">
+                    <h3><i class="fas fa-microscope"></i> Block Inspector</h3>
+                    <div class="inspector-content">
+                        <p class="placeholder">Select a block to inspect</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vulnerability Scanner Section -->
+            <section id="contracts" class="section">
+                <div class="section-header">
+                    <h1 class="cyber-title"><i class="fas fa-bug"></i> VULNERABILITY SCANNER</h1>
+                </div>
+
+                <div class="scanner-container">
+                    <div class="code-panel glass-card">
+                        <div class="panel-header">
+                            <div class="file-tabs">
+                                <button class="tab active">contract.sol</button>
+                                <button class="tab" onclick="loadExample()">+ Load Example</button>
+                            </div>
+                            <div class="panel-actions">
+                                <button class="btn-icon" onclick="formatCode()"><i class="fas fa-align-left"></i></button>
+                                <button class="btn-icon" onclick="clearCode()"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <div class="code-editor-wrapper">
+                            <div class="line-numbers" id="line-numbers"></div>
+                            <textarea id="contract-code" class="code-editor" placeholder="// Paste your Solidity contract here..." oninput="updateLineNumbers()"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="scan-controls">
+                        <button class="btn btn-large btn-danger glow-btn pulse-animation" onclick="deepScan()">
+                            <i class="fas fa-crosshairs"></i>
+                            <span>DEEP SCAN</span>
+                            <div class="btn-particles"></div>
+                        </button>
+                        <div class="scan-options">
+                            <label class="checkbox-cyber">
+                                <input type="checkbox" checked id="scan-reentrancy">
+                                <span>Reentrancy</span>
+                            </label>
+                            <label class="checkbox-cyber">
+                                <input type="checkbox" checked id="scan-overflow">
+                                <span>Overflow</span>
+                            </label>
+                            <label class="checkbox-cyber">
+                                <input type="checkbox" checked id="scan-access">
+                                <span>Access Control</span>
+                            </label>
+                            <label class="checkbox-cyber">
+                                <input type="checkbox" checked id="scan-all">
+                                <span>All Vulnerabilities</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="results-panel glass-card" id="scan-results">
+                        <div class="results-header">
+                            <h3><i class="fas fa-shield-virus"></i> Scan Results</h3>
+                            <div class="results-summary" id="results-summary"></div>
+                        </div>
+                        <div class="results-content" id="results-content">
+                            <div class="empty-state">
+                                <i class="fas fa-radar fa-spin"></i>
+                                <p>Ready to scan for vulnerabilities</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Network Monitor Section -->
+            <section id="network" class="section">
+                <div class="section-header">
+                    <h1 class="cyber-title"><i class="fas fa-network-wired"></i> NETWORK MONITOR</h1>
+                </div>
+
+                <div class="network-grid">
+                    <div class="network-viz glass-card large">
+                        <h3><i class="fas fa-project-diagram"></i> Network Topology</h3>
+                        <canvas id="networkCanvas"></canvas>
+                    </div>
+
+                    <div class="network-stats glass-card">
+                        <h3><i class="fas fa-tachometer-alt"></i> Network Stats</h3>
+                        <div class="stat-row">
+                            <span>Active Nodes</span>
+                            <span class="stat-value" id="active-nodes">12</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Latency</span>
+                            <span class="stat-value" id="latency">45ms</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Throughput</span>
+                            <span class="stat-value" id="throughput">1.2K TPS</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Consensus</span>
+                            <span class="stat-value success" id="consensus">HEALTHY</span>
+                        </div>
+                    </div>
+
+                    <div class="transaction-monitor glass-card">
+                        <h3><i class="fas fa-exchange-alt"></i> Transaction Pool</h3>
+                        <div class="tx-pool" id="tx-pool"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Forensics Section -->
+            <section id="forensics" class="section">
+                <div class="section-header">
+                    <h1 class="cyber-title"><i class="fas fa-search-dollar"></i> BLOCKCHAIN FORENSICS</h1>
+                </div>
+
+                <div class="forensics-tools">
+                    <div class="tool-card glass-card">
+                        <div class="tool-icon"><i class="fas fa-wallet"></i></div>
+                        <h3>Wallet Analyzer</h3>
+                        <input type="text" class="cyber-input" placeholder="Enter wallet address..." id="wallet-input">
+                        <button class="btn btn-primary" onclick="analyzeWallet()">Analyze</button>
+                        <div class="tool-result" id="wallet-result"></div>
+                    </div>
+
+                    <div class="tool-card glass-card">
+                        <div class="tool-icon"><i class="fas fa-route"></i></div>
+                        <h3>Transaction Tracer</h3>
+                        <input type="text" class="cyber-input" placeholder="Enter TX hash..." id="tx-input">
+                        <button class="btn btn-primary" onclick="traceTransaction()">Trace</button>
+                        <div class="tool-result" id="tx-result"></div>
+                    </div>
+
+                    <div class="tool-card glass-card">
+                        <div class="tool-icon"><i class="fas fa-file-contract"></i></div>
+                        <h3>Contract Inspector</h3>
+                        <input type="text" class="cyber-input" placeholder="Enter contract address..." id="contract-input">
+                        <button class="btn btn-primary" onclick="inspectContract()">Inspect</button>
+                        <div class="tool-result" id="contract-result"></div>
+                    </div>
+
+                    <div class="tool-card glass-card">
+                        <div class="tool-icon"><i class="fas fa-user-secret"></i></div>
+                        <h3>Address Clustering</h3>
+                        <textarea class="cyber-input" placeholder="Enter addresses (one per line)..." id="cluster-input"></textarea>
+                        <button class="btn btn-primary" onclick="clusterAddresses()">Cluster</button>
+                        <div class="tool-result" id="cluster-result"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Crypto Lab Section -->
+            <section id="crypto" class="section">
+                <div class="section-header">
+                    <h1 class="cyber-title"><i class="fas fa-fingerprint"></i> CRYPTOGRAPHY LAB</h1>
+                </div>
+
+                <div class="crypto-grid">
+                    <!-- Hash Generator -->
+                    <div class="crypto-tool glass-card">
+                        <div class="tool-header">
+                            <i class="fas fa-hashtag"></i>
+                            <h3>Hash Generator</h3>
+                        </div>
+                        <input type="text" class="cyber-input" placeholder="Enter data to hash..." id="hash-input">
+                        <div class="algorithm-selector">
+                            <button class="algo-btn active" data-algo="sha256">SHA-256</button>
+                            <button class="algo-btn" data-algo="sha512">SHA-512</button>
+                            <button class="algo-btn" data-algo="sha3_256">SHA3-256</button>
+                            <button class="algo-btn" data-algo="blake2b">BLAKE2b</button>
+                            <button class="algo-btn" data-algo="keccak">Keccak-256</button>
+                        </div>
+                        <button class="btn btn-primary glow-btn" onclick="generateHash()">
+                            <i class="fas fa-cog fa-spin"></i> Generate Hash
+                        </button>
+                        <div class="hash-result" id="hash-result">
+                            <div class="result-label">Result:</div>
+                            <div class="result-value" id="hash-output"></div>
+                            <button class="btn-copy" onclick="copyHash()"><i class="fas fa-copy"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Key Generator -->
+                    <div class="crypto-tool glass-card">
+                        <div class="tool-header">
+                            <i class="fas fa-key"></i>
+                            <h3>Key Pair Generator</h3>
+                        </div>
+                        <div class="key-type-selector">
+                            <button class="key-btn active" data-type="ecdsa">ECDSA</button>
+                            <button class="key-btn" data-type="ed25519">Ed25519</button>
+                        </div>
+                        <button class="btn btn-primary glow-btn" onclick="generateKeyPair()">
+                            <i class="fas fa-random"></i> Generate Keys
+                        </button>
+                        <div class="key-result" id="key-result">
+                            <div class="key-box">
+                                <label>Public Key</label>
+                                <div class="key-value" id="public-key"></div>
+                            </div>
+                            <div class="key-box">
+                                <label>Private Key</label>
+                                <div class="key-value secret" id="private-key"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Address Generator -->
+                    <div class="crypto-tool glass-card">
+                        <div class="tool-header">
+                            <i class="fas fa-wallet"></i>
+                            <h3>Address Generator</h3>
+                        </div>
+                        <div class="address-type-selector">
+                            <button class="addr-btn active" data-type="eth">Ethereum</button>
+                            <button class="addr-btn" data-type="btc">Bitcoin</button>
+                        </div>
+                        <button class="btn btn-primary glow-btn" onclick="generateAddress()">
+                            <i class="fas fa-plus-circle"></i> Generate Address
+                        </button>
+                        <div class="address-result" id="address-result">
+                            <div class="address-display">
+                                <span class="address-value" id="generated-address"></span>
+                                <button class="btn-copy" onclick="copyAddress()"><i class="fas fa-copy"></i></button>
+                            </div>
+                            <div class="qr-code" id="address-qr"></div>
+                        </div>
+                    </div>
+
+                    <!-- Merkle Tree -->
+                    <div class="crypto-tool glass-card">
+                        <div class="tool-header">
+                            <i class="fas fa-sitemap"></i>
+                            <h3>Merkle Tree Builder</h3>
+                        </div>
+                        <textarea class="cyber-input" placeholder="Enter data items (one per line)..." id="merkle-input"></textarea>
+                        <button class="btn btn-primary glow-btn" onclick="buildMerkleTree()">
+                            <i class="fas fa-tree"></i> Build Tree
+                        </button>
+                        <div class="merkle-result" id="merkle-result">
+                            <div class="merkle-root">
+                                <label>Merkle Root:</label>
+                                <span id="merkle-root-value"></span>
+                            </div>
+                            <div class="merkle-tree-viz" id="merkle-tree-viz"></div>
+                        </div>
+                    </div>
+
+                    <!-- Signature Tool -->
+                    <div class="crypto-tool glass-card wide">
+                        <div class="tool-header">
+                            <i class="fas fa-signature"></i>
+                            <h3>Digital Signature</h3>
+                        </div>
+                        <div class="signature-grid">
+                            <div class="sign-section">
+                                <h4>Sign Message</h4>
+                                <textarea class="cyber-input" placeholder="Message to sign..." id="sign-message"></textarea>
+                                <input type="text" class="cyber-input" placeholder="Private key..." id="sign-key">
+                                <button class="btn btn-primary" onclick="signMessage()">Sign</button>
+                                <div class="signature-output" id="signature-output"></div>
+                            </div>
+                            <div class="verify-section">
+                                <h4>Verify Signature</h4>
+                                <textarea class="cyber-input" placeholder="Original message..." id="verify-message"></textarea>
+                                <input type="text" class="cyber-input" placeholder="Signature..." id="verify-sig">
+                                <input type="text" class="cyber-input" placeholder="Public key..." id="verify-key">
+                                <button class="btn btn-secondary" onclick="verifySignature()">Verify</button>
+                                <div class="verify-result" id="verify-result"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Threat Intelligence Section -->
+            <section id="threats" class="section">
+                <div class="section-header">
+                    <h1 class="cyber-title"><i class="fas fa-skull-crossbones"></i> THREAT INTELLIGENCE</h1>
+                </div>
+
+                <div class="threat-dashboard">
+                    <div class="threat-overview glass-card">
+                        <h3><i class="fas fa-chart-pie"></i> Threat Overview</h3>
+                        <canvas id="threatPieChart"></canvas>
+                    </div>
+
+                    <div class="threat-timeline glass-card">
+                        <h3><i class="fas fa-history"></i> Attack Timeline</h3>
+                        <div class="timeline" id="attack-timeline"></div>
+                    </div>
+
+                    <div class="known-threats glass-card wide">
+                        <h3><i class="fas fa-database"></i> Known Threat Database</h3>
+                        <div class="threat-search">
+                            <input type="text" class="cyber-input" placeholder="Search threats..." id="threat-search">
+                            <button class="btn btn-primary"><i class="fas fa-search"></i></button>
+                        </div>
+                        <div class="threat-list" id="threat-list">
+                            <div class="threat-item critical">
+                                <div class="threat-icon"><i class="fas fa-bug"></i></div>
+                                <div class="threat-info">
+                                    <h4>Reentrancy Attack</h4>
+                                    <p>Recursive call vulnerability allowing fund drainage</p>
+                                </div>
+                                <div class="threat-severity">CRITICAL</div>
+                            </div>
+                            <div class="threat-item high">
+                                <div class="threat-icon"><i class="fas fa-calculator"></i></div>
+                                <div class="threat-info">
+                                    <h4>Integer Overflow</h4>
+                                    <p>Arithmetic overflow leading to unexpected behavior</p>
+                                </div>
+                                <div class="threat-severity">HIGH</div>
+                            </div>
+                            <div class="threat-item high">
+                                <div class="threat-icon"><i class="fas fa-user-shield"></i></div>
+                                <div class="threat-info">
+                                    <h4>Access Control Bypass</h4>
+                                    <p>Unauthorized access to privileged functions</p>
+                                </div>
+                                <div class="threat-severity">HIGH</div>
+                            </div>
+                            <div class="threat-item medium">
+                                <div class="threat-icon"><i class="fas fa-clock"></i></div>
+                                <div class="threat-info">
+                                    <h4>Timestamp Dependence</h4>
+                                    <p>Manipulation of block timestamp for exploitation</p>
+                                </div>
+                                <div class="threat-severity">MEDIUM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Floating Action Button -->
+    <div class="fab-container">
+        <button class="fab" onclick="toggleFabMenu()">
+            <i class="fas fa-plus"></i>
+        </button>
+        <div class="fab-menu" id="fab-menu">
+            <button class="fab-item" onclick="quickScan()"><i class="fas fa-search"></i></button>
+            <button class="fab-item" onclick="mineBlock()"><i class="fas fa-hammer"></i></button>
+            <button class="fab-item" onclick="generateReport()"><i class="fas fa-file-pdf"></i></button>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notifications"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="cyber-loader">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-text">PROCESSING</div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3 id="modal-title"></h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Copyright Watermark -->
+    <div class="copyright-watermark">© 2026 MD ABU SHALEM ALAM | abushalem.site | All Rights Reserved</div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
